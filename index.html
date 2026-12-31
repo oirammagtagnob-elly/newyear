@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>A gift for Elliane Mae</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden}
 body{background:linear-gradient(170deg,#141c46,#070a1c 60%,#000);color:#fbeede;font-family:'Nunito Sans',sans-serif;-webkit-tap-highlight-color:transparent}
-h1,h2{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.15;text-align:center}
+h1,h2{font-family:'Dancing Script',Georgia,serif;line-height:1.15;text-align:center}
 h1{font-size:2.9rem} h2{font-size:2rem}
 button,.btn{font:700 1rem 'Nunito Sans',sans-serif;border:0;border-radius:3rem;padding:.8rem 1.8rem;background:#e8c27a;color:#1a1030;cursor:pointer;text-decoration:none;display:inline-block}
 .dot{position:fixed;border-radius:50%;background:#ffd99a;opacity:.25;filter:blur(1px);pointer-events:none;animation:float linear infinite}
@@ -36,7 +36,7 @@ button,.btn{font:700 1rem 'Nunito Sans',sans-serif;border:0;border-radius:3rem;p
 /* letter */
 .paper{background:#fff6e8;color:#3a1d24;border-radius:.8rem;padding:1.5rem;width:100%;line-height:1.7}
 #typed{white-space:pre-wrap}
-#sign{font:700 1.3rem 'Cormorant Garamond',serif;text-align:right;margin-top:1rem}
+#sign{font:700 1.3rem 'Dancing Script',serif;text-align:right;margin-top:1rem}
 .wait{visibility:hidden}
 /* gallery */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;width:100%}
@@ -154,7 +154,7 @@ document.querySelectorAll('.next').forEach(b => b.onclick = () => go(current + 1
 
 $('#env').onclick = () => {
   if (opening) return;
-  opening = true;
+  opening = true;  song.play().catch(() => {});
   $('#env').classList.add('open');
   setTimeout(() => go(1), still ? 0 : 1600);
 };
