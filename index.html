@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A gift for Elliane Mae</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:linear-gradient(170deg,#141c46,#070a1c 60%,#000);color:#fbeede;font-family:'Nunito Sans',sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.15;text-align:center}
+h1{font-size:2.9rem} h2{font-size:2rem}
+button,.btn{font:700 1rem 'Nunito Sans',sans-serif;border:0;border-radius:3rem;padding:.8rem 1.8rem;background:#e8c27a;color:#1a1030;cursor:pointer;text-decoration:none;display:inline-block}
+.dot{position:fixed;border-radius:50%;background:#ffd99a;opacity:.25;filter:blur(1px);pointer-events:none;animation:float linear infinite}
+@keyframes float{from{transform:translateY(10vh)}to{transform:translateY(-110vh)}}
+.screen{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;display:none;padding:3.5rem 1.2rem 2rem}
+.screen.on{display:flex;animation:in .3s ease both}
+.screen.out{display:flex;animation:out .3s ease both}
+@keyframes in{from{opacity:0;transform:translateY(1rem)}}
+@keyframes out{to{opacity:0;transform:translateY(-1rem)}}
+.wrap{margin:auto;width:100%;max-width:24rem;display:flex;flex-direction:column;align-items:center;gap:1.4rem}
+#back{position:fixed;top:.8rem;left:.8rem;z-index:5;padding:.4rem .9rem;background:#ffffff1f;color:#fff}
+/* envelope */
+#env{position:relative;width:17rem;height:11rem;margin-top:5rem;background:#7d0f1d;border-radius:.6rem;perspective:50rem;padding:0}
+#env span{position:absolute;display:block}
+.card{left:1rem;right:1rem;top:1rem;height:9rem;background:#fff6e8;border-radius:.4rem;z-index:2;color:#a3172a;font-size:2.5rem;padding-top:1rem;transition:transform .8s .6s}
+.front{inset:0;z-index:3;background:#b81f30;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);border-radius:.6rem}
+.flap{left:0;top:0;width:100%;height:62%;z-index:4;background:#cf2b3d;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s,z-index 0s .3s}
+.seal{width:2.8rem;height:2.8rem;border-radius:50%;background:#e8c27a;left:calc(50% - 1.4rem);top:5rem;z-index:5;transition:opacity .2s}
+#env.open .flap{transform:rotateX(180deg);z-index:1}
+#env.open .card{transform:translateY(-6rem)}
+#env.open .seal{opacity:0}
+.hint{animation:pulse 1.6s ease-in-out infinite;letter-spacing:.05em}
+@keyframes pulse{50%{opacity:.3}}
+/* letter */
+.paper{background:#fff6e8;color:#3a1d24;border-radius:.8rem;padding:1.5rem;width:100%;line-height:1.7}
+#typed{white-space:pre-wrap}
+#sign{font:700 1.3rem 'Cormorant Garamond',serif;text-align:right;margin-top:1rem}
+.wait{visibility:hidden}
+/* gallery */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;width:100%}
+figure{background:#fff6e8;color:#3a1d24;padding:.4rem;border-radius:.4rem;text-align:center;font-size:.8rem;cursor:pointer}
+figure img{width:100%;aspect-ratio:1;object-fit:cover;display:block;margin-bottom:.3rem}
+#zoom{position:fixed;inset:0;z-index:10;background:#000e;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:1rem}
+#zoom img{max-width:100%;max-height:75vh}
+/* song */
+#play{width:8rem;height:8rem;border-radius:50%;font-size:2.4rem}
+.bar{width:100%;height:.3rem;background:#ffffff33;border-radius:1rem;overflow:hidden}
+#fill{height:100%;width:0;background:#e8c27a}
+/* finale */
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.center{text-align:center;line-height:1.7}
+/* passcode */
+#gate{z-index:20;background:#070a1c}
+#code{font-size:2rem;width:10rem;text-align:center;letter-spacing:.6rem;border-radius:.6rem;border:0;padding:.4rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.dot,#fx{display:none}}
+</style>
+</head>
+<body>
+
+<!-- PASSCODE GATE: to remove it, set PASSCODE = "" in the script -->
+<section class="screen" id="gate"><form class="wrap" id="gateForm">
+  <h2>Enter our secret code</h2>
+  <input id="code" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="4-digit code">
+  <button>Unlock</button><p id="err" role="alert"></p>
+</form></section>
+
+<button id="back" hidden>← Back</button>
+
+<section class="screen"><div class="wrap">
+  <h1>A gift for<br>Elliane Mae</h1>
+  <button id="env" aria-label="Open the envelope">
+    <span class="card">❤️</span><span class="front"></span><span class="flap"></span><span class="seal"></span>
+  </button>
+  <p class="hint">tap to open</p>
+</div></section>
+
+<section class="screen"><div class="wrap">
+  <div class="paper" id="paper">
+    <p id="typed"></p>
+    <p id="sign" class="wait">With all my love,<br>Mario</p>
+  </div>
+  <button class="next wait" id="letterNext">Next →</button>
+</div></section>
+
+<section class="screen"><div class="wrap">
+  <h2>Little moments, big love</h2>
+  <div class="grid" id="grid"></div>
+  <button class="next">Next →</button>
+</div></section>
+
+<section class="screen"><div class="wrap">
+  <h2>Coming Up Roses<br>Harry Styles</h2>
+  <button id="play" aria-label="Play">▶</button>
+  <p>Coming Up Roses</p>
+  <div class="bar"><div id="fill"></div></div>
+  <!-- ★ REPLACE #3: AUDIO URL ★ -->
+  <audio id="song" preload="none" src="https://example.com/your-song.mp3"></audio>
+  <button class="next">Next →</button>
+</div></section>
+
+<section class="screen"><canvas id="fx"></canvas><div class="wrap center">
+  <h1>Happy New Year,<br>Baby</h1>
+  <p>Looking forward to another year with you, my favorite person and enemy, my big baby chicky~chicky, my little lion, my kalambingan, my kalandian, my home 🥰</p>
+  <!-- ★ REPLACE #4: REPLY LINK (put your number) ★ -->
+  <a class="btn" href="sms:+639000000000?&body=Happy%20New%20Year%2C%20my%20love!%20%E2%9D%A4%EF%B8%8F">Reply to Ram</a>
+</div></section>
+
+<div id="zoom"><img alt=""><p></p></div>
+
+<script>
+const PASSCODE = "1231"; // your 4 digits, or "" for no gate
+
+// ★ REPLACE #1: LETTER TEXT ★
+const LETTER = "Happy New Year, my love! ❤️ Another year means another opportunity to grow, learn, and become better versions of ourselves. I may not know what this year has in store for us, but I hope it brings us closer to our dreams and strengthens what we have. May we find happiness even in simple things and courage during difficult days. Thank you for being part of my journey. Here's to a year filled with love, hope, and beautiful beginnings. ❤️";
+
+// ★ REPLACE #2: PHOTO URLS AND CAPTIONS ★
+const PHOTOS = [
+  ["https://picsum.photos/seed/1/600/600", "CAPTION 1"],
+  ["https://picsum.photos/seed/2/600/600", "CAPTION 2"],
+  ["https://picsum.photos/seed/3/600/600", "CAPTION 3"],
+  ["https://picsum.photos/seed/4/600/600", "CAPTION 4"],
+  ["https://picsum.photos/seed/5/600/600", "CAPTION 5"],
+  ["https://picsum.photos/seed/6/600/600", "CAPTION 6"]
+];
+
+const $ = s => document.querySelector(s);
+const screens = [...document.querySelectorAll('.screen:not(#gate)')];
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let current = 0, typer, fireworks, frame, opening = false;
+
+function go(n) {
+  const old = screens[current];
+  if (n !== current) {
+    old.classList.remove('on');
+    old.classList.add('out');
+    setTimeout(() => old.classList.remove('out'), still ? 0 : 300);
+  }
+  current = n;
+  setTimeout(() => {
+    screens[current].classList.add('on');
+    screens[current].scrollTop = 0;
+  }, n && !still ? 300 : 0);
+  $('#back').hidden = n === 0;
+  clearInterval(typer);
+  stopFx();
+  if (n === 0) { $('#env').classList.remove('open'); opening = false; }
+  if (n === 1) type();
+  if (n === 4 && !still) startFx();
+}
+$('#back').onclick = () => go(current - 1);
+document.querySelectorAll('.next').forEach(b => b.onclick = () => go(current + 1));
+
+$('#env').onclick = () => {
+  if (opening) return;
+  opening = true;
+  $('#env').classList.add('open');
+  setTimeout(() => go(1), still ? 0 : 1600);
+};
+
+function finishLetter() {
+  clearInterval(typer);
+  $('#typed').textContent = LETTER;
+  $('#sign').classList.remove('wait');
+  $('#letterNext').classList.remove('wait');
+}
+function type() {
+  if (still) return finishLetter();
+  const chars = Array.from(LETTER);
+  let i = 0;
+  $('#typed').textContent = '';
+  $('#sign').classList.add('wait');
+  $('#letterNext').classList.add('wait');
+  typer = setInterval(() => {
+    $('#typed').textContent += chars[i++];
+    if (i >= chars.length) finishLetter();
+  }, 30);
+}
+$('#paper').onclick = finishLetter;
+
+PHOTOS.forEach(([url, text]) => {
+  const f = document.createElement('figure');
+  const img = document.createElement('img');
+  img.src = url; img.alt = text;
+  f.append(img, text);
+  f.onclick = () => {
+    $('#zoom img').src = url;
+    $('#zoom p').textContent = text;
+    $('#zoom').style.display = 'flex';
+  };
+  $('#grid').append(f);
+});
+$('#zoom').onclick = () => $('#zoom').style.display = 'none';
+
+const song = $('#song'), play = $('#play');
+play.onclick = () => song.paused ? song.play().catch(() => play.textContent = '⚠') : song.pause();
+song.onplay = () => play.textContent = '❚❚';
+song.onpause = () => play.textContent = '▶';
+song.ontimeupdate = () => $('#fill').style.width = (song.currentTime / song.duration * 100 || 0) + '%';
+
+const cv = $('#fx'), cx = cv.getContext('2d');
+let bits = [];
+function burst() {
+  const x = cv.width * (.2 + Math.random() * .6), y = cv.height * (.15 + Math.random() * .3);
+  for (let i = 0; i < 70; i++) {
+    const a = Math.random() * 6.28, v = 1 + Math.random() * 5;
+    bits.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 90,
+      c: ['#ffd77a', '#ff6b81', '#fff', '#8fd3ff'][i % 4]});
+  }
+}
+function draw() {
+  cx.clearRect(0, 0, cv.width, cv.height);
+  bits = bits.filter(p => p.life-- > 0);
+  bits.forEach(p => {
+    p.x += p.vx; p.y += p.vy; p.vx *= .97; p.vy = p.vy * .97 + .08;
+    cx.globalAlpha = p.life / 90; cx.fillStyle = p.c;
+    cx.fillRect(p.x, p.y, 4, 4);
+  });
+  frame = requestAnimationFrame(draw);
+}
+function startFx() {
+  cv.width = innerWidth; cv.height = innerHeight;
+  burst(); draw();
+  fireworks = setInterval(burst, 2500);
+}
+function stopFx() {
+  clearInterval(fireworks); cancelAnimationFrame(frame);
+  bits = []; cx.clearRect(0, 0, cv.width, cv.height);
+}
+
+for (let i = 0; i < 25; i++) {
+  const d = document.createElement('i'), s = .2 + Math.random() * .6;
+  d.className = 'dot';
+  d.style.cssText = `width:${s}rem;height:${s}rem;left:${Math.random() * 97}%;top:${Math.random() * 100}%;animation-duration:${12 + Math.random() * 18}s;animation-delay:-${Math.random() * 20}s`;
+  document.body.append(d);
+}
+
+let unlocked = false;
+try { unlocked = sessionStorage.getItem('unlocked') === '1'; } catch (e) {}
+if (!PASSCODE || unlocked) go(0);
+else $('#gate').classList.add('on');
+$('#gateForm').onsubmit = e => {
+  e.preventDefault();
+  if ($('#code').value !== PASSCODE) { $('#err').textContent = 'Not quite, try again.'; return; }
+  try { sessionStorage.setItem('unlocked', '1'); } catch (e) {}
+  $('#gate').classList.remove('on');
+  go(0);
+};
+</script>
+</body>
+</html>
